@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClashLite</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(#4facfe, #00f2fe);
+    font-family: sans-serif;
+  }
+  canvas {
+    background: #222;
+    display: block;
+    margin: 0 auto;
+  }
+  #info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: white;
+    font-size: 18px;
+  }
+  button {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff9800;
+    color: white;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div id="info">Energia: <span id="energia">10</span></div>
+<canvas id="game" width="800" height="400"></canvas>
+<button id="spawn">Invocar Soldado</button>
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+let energia = 10;
+let tropas = [];
+let inimigos = [];
+
+document.getElementById('spawn').addEventListener('click', () => {
+  if (energia >= 3) {
+    tropas.push({x:100, y:200, vida:100});
+    energia -= 3;
+  }
+});
+
+function criarInimigo(){
+  inimigos.push({x:700, y:200, vida:100});
+}
+
+setInterval(()=>{
+  if (energia < 10) energia++;
+  document.getElementById('energia').innerText = energia;
+  if (Math.random() < 0.05) criarInimigo();
+},1000);
+
+function desenhar(){
+  ctx.clearRect(0,0,800,400);
+  ctx.fillStyle = "lightgreen";
+  tropas.forEach(t=>{
+    ctx.fillRect(t.x,t.y,20,20);
+    t.x += 0.5;
+  });
+  ctx.fillStyle = "red";
+  inimigos.forEach(e=>{
+    ctx.fillRect(e.x,e.y,20,20);
+    e.x -= 0.5;
+  });
+}
+setInterval(desenhar,20);
+</script>
+</body>
+</html>
